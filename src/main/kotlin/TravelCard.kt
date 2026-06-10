@@ -9,7 +9,7 @@ class TravelCard(private var balance: Double = 0.0, val acquired: LocalDate) {
         acquired.isBefore(LocalDate.now().minusMonths(months + 1)) ||
         !acquired.isAfter(LocalDate.now().minusMonths(months))
 
-    fun substract(amount: Double) {
+    fun subtract(amount: Double) {
         balance -= amount
     }
 }

@@ -9,8 +9,15 @@ repositories {
     mavenCentral()
 }
 
+
+val kotestVersion = "6.1.3"
+val mockkVersion = "1.14.9"
+
 dependencies {
-    testImplementation(kotlin("test"))
+    testImplementation("io.kotest:kotest-runner-junit5:${kotestVersion}")
+    testImplementation("io.kotest:kotest-assertions-core:${kotestVersion}")
+    testImplementation("io.kotest:kotest-runner-junit5:${kotestVersion}")
+    testImplementation("io.mockk:mockk:${mockkVersion}")
 }
 
 kotlin {

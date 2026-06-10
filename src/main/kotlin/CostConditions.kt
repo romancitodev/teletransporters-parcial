@@ -13,7 +13,7 @@ class Discount : CostConditions {
 class PeakHour: CostConditions {
     override fun criteria(cost: Double, passenger: Passenger): Double {
         val hour = LocalDateTime.now().hour;
-        return if (hour in 7..11 || hour in 16..20) {
+        return if (hour in 7..10 || hour in 16..19) {
             cost + 2.0
         } else {
             cost
