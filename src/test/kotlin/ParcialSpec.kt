@@ -23,12 +23,14 @@ class ParcialSpec : DescribeSpec({
             every { external.calculate(any(), any(), any(), any(), 18) } returns Pair(10, 0) // 10 millas -> 16.09344 km
             val mailSender = mockk<MailSender>(relaxed = true)
 
-            val trip = Programmedtrip(Place(0f, 0f), Place(3f, 4f), 5, 1000.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(Place(0f, 0f), Place(3f, 4f), 5, 1000.0
+            , 10.0, LocalDateTime.now().plusHours(3))
             trip.distanceCalculator = DistanceAdapter(external)
             trip.mailSender = mailSender
             trip.costConditions = mutableListOf(Discount())
 
-            val passenger = Passenger("ana@mail.com", LocalDate.now().minusYears(30), card = TravelCard(0.0, LocalDate.now()))
+            val passenger = Passenger("ana@mail.com", LocalDate.now()
+                .minusYears(30), card = TravelCard(100.0, LocalDate.now()))
             trip.addPassenger(passenger)
 
             val reports = trip.complete()
@@ -43,11 +45,11 @@ class ParcialSpec : DescribeSpec({
             every { external.calculate(any(), any(), any(), any(), 18) } returns Pair(10, 0)
             val mailSender = mockk<MailSender>(relaxed = true)
 
-            val trip = Programmedtrip(Place(0f, 0f), Place(3f, 4f), 5, 1000.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(Place(0f, 0f), Place(3f, 4f), 5, 1000.0, 10.0, LocalDateTime.now().plusHours(3))
             trip.distanceCalculator = DistanceAdapter(external)
             trip.mailSender = mailSender
 
-            val passenger = Passenger("luis@mail.com", LocalDate.now().minusYears(30), card = TravelCard(-8.0, LocalDate.now()))
+            val passenger = Passenger("luis@mail.com", LocalDate.now().minusYears(30), card = TravelCard(8.0, LocalDate.now()))
             trip.addPassenger(passenger)
             trip.complete()
 

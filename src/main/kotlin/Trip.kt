@@ -38,7 +38,7 @@ abstract class Trip(var maxDebtToAdvice: Double, val date: LocalDateTime) {
             passenger.subtract(cost);
 
             passenger.addToHistory(this);
-            if (!canAffordDebt(passenger, maxDebtToAdvice)) {
+            if (passenger.hasBalanceBelow(maxDebtToAdvice)) {
                 mailSender.sendMail(Mail(
                     COMPANY_EMAIL,
                     passenger.email,
@@ -82,8 +82,8 @@ class Programmedtrip(
     override fun distance(): Double = distanceCalculator.distanceInKm(from, to);
 
     override fun checkIfCanOnboard(passenger: Passenger) {
-        if (onTime()) {
-            throw TooEarlyToOnboardException()
+        if (!stillOnTime()) {
+            throw TooLateToOnboardException()
          }
         if (!canAffordDebt(passenger, maxDebtTolerance)) {
             throw InsufficientMoney()
@@ -95,7 +95,7 @@ class Programmedtrip(
 
 
 
-    private fun onTime(): Boolean =
+    private fun stillOnTime(): Boolean =
         LocalDateTime.now().plusHours(2).isBefore(date)
 }
 
@@ -110,7 +110,7 @@ class Itinerary(
     fun addTrip(trip: Trip) { trips.add(trip) }
 
     override fun checkIfCanOnboard(passenger: Passenger) {
-        if (!passenger.exceedsDebt(cost(passenger))) {
+        if (!canAffordDebt(passenger, cost(passenger))) {
             throw InsufficientMoney()
         }
         if (!passenger.hasTravelerCardByAtLeast(MINIMUM_MONTHS)) {

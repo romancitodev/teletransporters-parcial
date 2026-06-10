@@ -39,7 +39,8 @@ class ProgrammedTripSpec : DescribeSpec({
 
     describe("isFull") {
         it("se llena al alcanzar la capacidad máxima") {
-            val trip = Programmedtrip(FROM, TO, 2, 1000.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(FROM, TO, 2, 1000.0, 10.0,
+                LocalDateTime.now().plusHours(3))
             trip.isFull() shouldBe false
             trip.addPassenger(goodPassenger("a@mail.com"))
             trip.isFull() shouldBe false
@@ -49,28 +50,33 @@ class ProgrammedTripSpec : DescribeSpec({
     }
 
     describe("checkIfCanOnboard") {
-        it("lanza TooEarlyToOnboardException si faltan más de 2 horas") {
-            val trip = Programmedtrip(FROM, TO, 5, 1000.0, 10.0, LocalDateTime.now().plusHours(10))
-            shouldThrow<TooEarlyToOnboardException> { trip.addPassenger(goodPassenger()) }
+        it("lanza TooLateToOnboardException si faltan menos de 2 horas") {
+            val trip = Programmedtrip(FROM, TO, 5, 1000.0, 10.0,
+                LocalDateTime.now().plusHours(1))
+            shouldThrow<TooLateToOnboardException> { trip.addPassenger(goodPassenger()) }
         }
         it("lanza InsufficientMoney si el pasajero supera la tolerancia de deuda") {
-            val trip = Programmedtrip(FROM, TO, 5, 50.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(FROM, TO, 5, 50.0, 10.0, LocalDateTime
+                .now().plusHours(3))
             val pobre = Passenger("pobre@mail.com", LocalDate.now().minusYears(30), card = TravelCard(-100.0, LocalDate.now()))
             shouldThrow<InsufficientMoney> { trip.addPassenger(pobre) }
         }
         it("lanza FullTripException cuando el viaje está completo") {
-            val trip = Programmedtrip(FROM, TO, 1, 1000.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(FROM, TO, 1, 1000.0, 10.0,
+                LocalDateTime.now().plusHours(3))
             trip.addPassenger(goodPassenger("a@mail.com"))
             shouldThrow<FullTripException> { trip.addPassenger(goodPassenger("b@mail.com")) }
         }
         it("permite subir cuando se cumplen todas las reglas") {
-            val trip = Programmedtrip(FROM, TO, 5, 1000.0, 10.0, LocalDateTime.now())
+            val trip = Programmedtrip(FROM, TO, 5, 1000.0, 10.0,
+                LocalDateTime.now().plusHours(10))
             shouldNotThrowAny { trip.addPassenger(goodPassenger()) }
         }
     }
 
     describe("complete") {
-        fun tripWith5Passengers() = Programmedtrip(FROM, TO, 5, 1000.0, 10.0, LocalDateTime.now())
+        fun tripWith5Passengers() = Programmedtrip(FROM, TO, 5, 1000.0, 10.0,
+            LocalDateTime.now().plusHours(3))
 
         it("cobra el viaje, registra el historial y devuelve el reporte mensual, sin mail si no se endeuda") {
             val mailSender = mockk<MailSender>(relaxed = true)
@@ -81,7 +87,12 @@ class ProgrammedTripSpec : DescribeSpec({
             trip.mailSender = mailSender
             trip.distanceCalculator = calc
 
-            val passenger = goodPassenger("ok@mail.com")  // saldo 0; tras cobrar 5 queda en -5
+            val passenger = Passenger("ok@mail.com", LocalDate.now()
+                .minusYears(30),
+                card = TravelCard(100.0, LocalDate.now()))
+
+            // tras
+                    // cobrar 5 queda en -5
             trip.addPassenger(passenger)
 
             val reports = trip.complete()
@@ -100,7 +111,7 @@ class ProgrammedTripSpec : DescribeSpec({
             trip.mailSender = mailSender
             trip.distanceCalculator = calc
 
-            val endeudado = Passenger("debt@mail.com", LocalDate.now().minusYears(30), card = TravelCard(-8.0, LocalDate.now()))
+            val endeudado = Passenger("debt@mail.com", LocalDate.now().minusYears(30), card = TravelCard(8.0, LocalDate.now()))
             trip.addPassenger(endeudado)
 
             val mailSlot = slot<Mail>()

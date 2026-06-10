@@ -36,4 +36,7 @@ class Passenger(
         return "$email in $currentMonth teleported ${"%.2f".format(totalKm)} " +
                 "kilometers."
     }
+
+    fun hasBalanceBelow(maxDebtToAdvice: Double): Boolean = card
+        .hasBalanceBelow(maxDebtToAdvice)
 }

@@ -12,4 +12,6 @@ class TravelCard(private var balance: Double = 0.0, val acquired: LocalDate) {
     fun subtract(amount: Double) {
         balance -= amount
     }
+
+    fun hasBalanceBelow(amount: Double): Boolean = balance < amount
 }
