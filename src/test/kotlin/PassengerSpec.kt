@@ -1,5 +1,6 @@
 package ar.edu.unsam.algo2
 
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.every
@@ -9,6 +10,8 @@ import java.time.LocalDateTime
 import java.time.YearMonth
 
 class PassengerSpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     describe("discountFactor") {
         it("0.7 para un menor de edad") {

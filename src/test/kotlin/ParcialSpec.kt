@@ -2,6 +2,7 @@ package ar.edu.unsam.algo2
 
 import DistanceAdapter
 import ExternalDistanceService
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
@@ -13,6 +14,8 @@ import java.time.LocalDateTime
 import java.time.YearMonth
 
 class ParcialSpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     describe("Viaje programado de punta a punta") {
         it("cobra, no avisa por mail y reporta los km reales del servicio externo") {

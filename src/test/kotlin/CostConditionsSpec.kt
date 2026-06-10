@@ -1,5 +1,6 @@
 package ar.edu.unsam.algo2
 
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
@@ -26,6 +27,8 @@ private fun minor() = Passenger("kid@mail.com", LocalDate.now().minusYears(15), 
 private fun newTrip() = Programmedtrip(FROM, TO, 5, 1000.0, 10.0, LocalDateTime.of(2026, 1, 1, 9, 0))
 
 class CostConditionsSpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     describe("Discount") {
         it("multiplica el costo por el factor de descuento del pasajero") {

@@ -1,4 +1,5 @@
 import ar.edu.unsam.algo2.Place
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
@@ -7,6 +8,8 @@ import io.mockk.mockk
 import io.mockk.verify
 
 class DistanceSpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     describe("DistanceAdapter (Adapter del servicio externo)") {
         it("traduce la respuesta en millas (parte entera + decimal) a km") {

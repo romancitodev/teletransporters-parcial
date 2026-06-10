@@ -1,11 +1,14 @@
 package ar.edu.unsam.algo2
 
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.shouldBe
 import java.time.LocalDate
 
 class TravelCardSpec : DescribeSpec({
 
+    isolationMode = IsolationMode.InstancePerTest;
+    
     describe("exceedsDebt") {
         it("true cuando el saldo está dentro de la tolerancia") {
             TravelCard(-90.0, LocalDate.now()).exceedsDebt(100.0) shouldBe true

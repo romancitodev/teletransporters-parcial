@@ -2,6 +2,7 @@ package ar.edu.unsam.algo2
 
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
@@ -11,6 +12,8 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 
 class ItinerarySpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     val now = LocalDateTime.now()
 

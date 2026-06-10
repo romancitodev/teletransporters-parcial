@@ -3,6 +3,7 @@ package ar.edu.unsam.algo2
 import DistanceCalculator
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.core.spec.IsolationMode
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.doubles.plusOrMinus
 import io.kotest.matchers.shouldBe
@@ -21,6 +22,8 @@ private fun goodPassenger(email: String = "p@mail.com") =
     Passenger(email, LocalDate.now().minusYears(30), card = TravelCard(0.0, LocalDate.now()))
 
 class ProgrammedTripSpec : DescribeSpec({
+
+    isolationMode = IsolationMode.InstancePerTest;
 
     describe("distance") {
         it("delega en el DistanceCalculator") {
